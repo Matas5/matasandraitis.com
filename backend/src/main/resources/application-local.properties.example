@@ -1,0 +1,3 @@
+spring.datasource.url=jdbc:postgresql://<yourURL>
+spring.datasource.username=<yourUsername>
+spring.datasource.password=<yourPassword>
