@@ -34,3 +34,4 @@ build/
 
 ### My own stuff ###
 /src/main/resources/application-local.properties
+.todo
