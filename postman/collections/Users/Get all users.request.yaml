@@ -1,0 +1,5 @@
+$kind: http-request
+name: Get all users
+url: http://localhost:8080/api/users
+method: GET
+order: 1783939523141

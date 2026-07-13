@@ -1,0 +1,12 @@
+$kind: http-request
+name: Add user
+url: http://localhost:8080/api/users
+method: POST
+body:
+  type: json
+  content: |-
+    {
+        "username": "Matas4",
+        "age": "22"
+    }
+order: 1716508283299520
