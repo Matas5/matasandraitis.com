@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Homepage } from './features/homepage/homepage';
-import { List } from './features/list/list';
+import { Users } from './features/users/users';
 
 export const routes: Routes = [
     {
@@ -8,7 +8,7 @@ export const routes: Routes = [
         component: Homepage
     },
     {
-        path: 'list',
-        component: List
+        path: 'users',
+        component: Users
     }
 ];

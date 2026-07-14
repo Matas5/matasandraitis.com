@@ -1,2 +1,16 @@
 
-<h1 class="page">This is the homepage</h1>
+<h1>This is the homepage</h1>
+
+<p>
+    {{ myvar() }}
+</p>
+<p>
+    {{ myvar2 }}
+</p>
+<p>
+    <app-greeting [message]="homeMessage()"></app-greeting>
+    <input type="text" (keyup)="keyUpHandler($event)">
+</p>
+<p>
+    <app-counter></app-counter>
+</p>

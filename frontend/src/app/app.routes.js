@@ -1,0 +1,12 @@
+import { Homepage } from './features/homepage/homepage';
+import { Users } from './features/users/users';
+export const routes = [
+    {
+        path: '',
+        component: Homepage
+    },
+    {
+        path: 'users',
+        component: Users
+    }
+];

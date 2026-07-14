@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 
 @Component({
-    selector: 'list',
+    selector: 'users',
     standalone: true,
-    templateUrl: './list.html'
+    templateUrl: './users.html'
 })
-export class List{}
+export class Users{}
