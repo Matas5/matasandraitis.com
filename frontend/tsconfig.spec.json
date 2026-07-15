@@ -8,8 +8,14 @@
       "vitest/globals"
     ]
   },
+
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+
   "include": [
     "src/**/*.d.ts",
     "src/**/*.spec.ts"
   ]
+
 }
