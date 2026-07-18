@@ -14,7 +14,7 @@ export class Counter {
   }
 
   decrement() {
-    this.counterValue.update(val => val + 1)
+    this.counterValue.update(val => val - 1)
   }
 
   reset() {

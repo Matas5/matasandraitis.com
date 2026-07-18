@@ -1,0 +1,13 @@
+
+.Delete {
+    margin-top: 20px;
+    background-color: darkgrey;
+}
+
+.Create {
+    background-color: lightcoral;
+}
+
+.Create button {
+    margin-top: 20px;
+}

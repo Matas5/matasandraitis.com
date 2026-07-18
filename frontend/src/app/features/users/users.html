@@ -1,12 +1,35 @@
 
 <h1 class="page">This is a list of users</h1>
 
+<div class="Create">
+        <div>
+        <p>Username:</p>
+        <input (input)="getName($event)" type="text" placeholder="Enter username">
+    </div>
+    <div>
+        <p>Age:</p>
+        <input (input)="getAge($event)" type="number" placeholder="Enter age">
+    </div>
+    <div>
+        <button (click)="addUserButtonClicked()" >Add user</button>
+    </div>
+</div>
+
+
+<div class="Delete">
+    <p>Delete user with id: </p>
+    <input (input)="getID($event)" type="number" placeholder="Enter user id">
+    <br><br>
+    <button (click)="deleteButtonClicked()">Delete user</button>
+</div>
+
+
 <p>Users found: {{ users2().length }}</p>
 
 <ul>
   @for (user of users2(); track user.id) { <!-- track - nurodo pagal ka unikaliai userius ziures-->
     <li>
-      {{ user.username }} — {{ user.age }} years old
+      ID: {{ user.id }} {{ user.username }} — {{ user.age }} years old
     </li>
   }
 </ul>

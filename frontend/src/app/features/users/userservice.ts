@@ -16,28 +16,20 @@ export class userservice {
         const url = 'http://localhost:8080/api/users';
         return this.http.get<Array<usersDTO>>(url);
     }
-    
-    fakeusers: Array<usersDTO> = [
-        {
-            id: 1,
-            username: 'Matux',
-            age: 67
-        },
-        {
-            id: 2,
-            username: 'Jonas',
-            age: 24
-        },
-        {
-            id: 3,
-            username: 'Ieva',
-            age: 31
-        },
-        {
-            id: 4,
-            username: 'Tomas',
-            age: 45
-        }
-    ];
 
+    deleteUserAPI(id: number){
+        const url = `http://localhost:8080/api/users/${id}`;
+        console.log("deleteUserAPI was called:" + url);
+        return this.http.delete<number>(url);
+    }
+
+    createUserAPI(username: string, age: number){
+        const body = {
+            "username": username,
+            "age": age
+        };
+        const url = 'http://localhost:8080/api/users';
+        console.log("createUserAPI was called" + JSON.stringify(body));
+        return this.http.post(url, body);
+    }   
 }

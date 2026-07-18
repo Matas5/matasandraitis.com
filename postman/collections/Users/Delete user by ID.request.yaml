@@ -1,5 +1,5 @@
 $kind: http-request
 name: Delete user by ID
-url: http://localhost:8080/api/users/2
+url: http://localhost:8080/api/users/3
 method: DELETE
 order: 4280713822076510
