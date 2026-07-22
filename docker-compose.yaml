@@ -1,11 +1,8 @@
 #by default docker compose will set up a single network for my app
 
-networks: #the network of my whole app
-  app-network:
-    name: matasandraitis.com 
-
 services:   #you list all the services/containers you want to run
   postgresdb:   #this will be the container name
+    container_name: postgresdb
     image: postgres:18.4-alpine 
     ports:  #the same as the -p in the command
       - 127.0.0.1:5432:5432 
@@ -17,11 +14,13 @@ services:   #you list all the services/containers you want to run
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
   
   backend:
+    container_name: backend
     build: ./backend
     ports:
       - 127.0.0.1:8080:8080
 
   frontend: 
+    container_name: frontend
     build: ./frontend
     ports: 
       - 8081:80

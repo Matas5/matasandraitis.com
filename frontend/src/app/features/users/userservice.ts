@@ -13,12 +13,12 @@ export class userservice {
     http = inject(HttpClient);
 
     getUsersAPI() { 
-        const url = 'http://localhost:8080/api/users';
+        const url = '/api/users';
         return this.http.get<Array<usersDTO>>(url);
     }
 
     deleteUserAPI(id: number){
-        const url = `http://localhost:8080/api/users/${id}`;
+        const url = `/api/users/${id}`;
         console.log("deleteUserAPI was called:" + url);
         return this.http.delete<number>(url);
     }
@@ -28,7 +28,7 @@ export class userservice {
             "username": username,
             "age": age
         };
-        const url = 'http://localhost:8080/api/users';
+        const url = '/api/users';
         console.log("createUserAPI was called" + JSON.stringify(body));
         return this.http.post(url, body);
     }   
