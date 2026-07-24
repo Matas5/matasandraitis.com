@@ -20,10 +20,13 @@ services:   #you list all the services/containers you want to run
       - 127.0.0.1:8080:8080
 
   frontend: 
+    volumes:
+      - /Users/matasandraitis/Documents/Certificates/:/etc/nginx/certs:ro
     container_name: frontend
     build: ./frontend
     ports: 
-      - 8081:80
+      - 443:443
+      - 80:80
       
 volumes:
   postgres_data:
