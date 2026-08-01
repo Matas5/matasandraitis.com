@@ -21,7 +21,11 @@ services:   #you list all the services/containers you want to run
 
   frontend: 
     volumes:
-      - /home/matas/certificates/matasandraitis.com_certs:/etc/nginx/certs:ro
+      # path of certificates for Ubuntu server:
+       - /home/matas/certificates/matasandraitis.com_certs:/etc/nginx/certs:ro
+      # path of certificates for mac:
+      # - /Users/matasandraitis/Documents/Certificates:/etc/nginx/certs:ro
+
     container_name: frontend
     build: ./frontend
     ports: 

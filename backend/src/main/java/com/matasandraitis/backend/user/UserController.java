@@ -7,6 +7,7 @@ import java.util.List;
 @RestController // this class is going to accept requests and return responses
 @RequestMapping("/api/users") // prides visiem verbs toki path
 //@CrossOrigin(origins = "http://localhost:8081", maxAge = 3600) // cia kad leistume angular pasiimt endpoint musu ?
+@CrossOrigin
 public class UserController {
 
     private final UserService userService;
