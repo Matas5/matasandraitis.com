@@ -7,7 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class UserService {
+public class UserService { // business logic (tsg naudoja repository situ atveju)
 
     UserRepository userRepository;
 

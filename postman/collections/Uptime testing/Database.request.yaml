@@ -1,0 +1,5 @@
+$kind: http-request
+name: Database
+url: http://localhost:8080/api/health-db
+method: GET
+order: 3533253495501629

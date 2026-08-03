@@ -18,7 +18,7 @@ public class UserController {
 
     //we need to provide endpoints for different HTTP verbs
 
-    @GetMapping // kai siunciame GET http://localhost:8080/ jis returnina Hello World
+    @GetMapping
     public List<UserDTO> getUsers() { // returninant Java object ar list - auto convertuojasi i json
         return userService.findAll();
     }
