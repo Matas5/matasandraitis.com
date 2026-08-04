@@ -22,6 +22,7 @@ public class HealthCheckRepository {
         return false;
     }
 
+    @Transactional
     public void create(HealthCheckEntity healthCheckEntity) {
         em.persist(healthCheckEntity);
     }

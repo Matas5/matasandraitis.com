@@ -5,7 +5,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.Instant;
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 
 @Getter
 @Setter
@@ -19,6 +21,8 @@ public class HealthCheckEntity {
 
     private serviceType serviceType;
 
-    private LocalDateTime timestamp; // LocalDateTime.now();
+    private Instant timestamp; // Instant.now()
+    //private ZonedDateTime zdt;
+
     private boolean healthy;
 }

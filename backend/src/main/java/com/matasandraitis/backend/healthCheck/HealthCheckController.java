@@ -7,6 +7,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api")
@@ -33,15 +35,17 @@ public class HealthCheckController {
         return new ResponseEntity<String>("Backend is functional, but database is not", HttpStatus.SERVICE_UNAVAILABLE);
     }
 
-    @PostMapping("/backend")
-    public HealthCheckDTO getBackendHealthCheck(){
-        HealthCheckEntity healthPoint = new HealthCheckEntity();
-        healthPoint.setServiceType(serviceType.BACKEND);
-        healthPoint.setHealthy(true);
-        healthPoint.setTimestamp(LocalDateTime.now());
+    @PostMapping("/healthPoint")
+    public ResponseEntity<HealthCheckDTO> getBackendHealthCheck(@RequestBody HealthCheckDTO healthPointDto) {
+        HealthCheckDTO createdHealthPoint = new HealthCheckDTO();
+        createdHealthPoint = healthCheckService.createHealthCheck(healthPointDto);
+        return new ResponseEntity<HealthCheckDTO>(createdHealthPoint, HttpStatus.CREATED);
+    }
 
-        healthCheckService.createHealthCheck(healthPoint);
-
-        return new HealthCheckDTO();
+    @PostMapping("/healthPointList")
+    public ResponseEntity<List<HealthCheckDTO>> getBackendHealthCheckList(@RequestBody List<HealthCheckDTO> healthPointDtoList) {
+        List<HealthCheckDTO> createdHealthPointList = new ArrayList<>();
+        createdHealthPointList = healthCheckService.addHealthCheckList(healthPointDtoList);
+        return new ResponseEntity<List<HealthCheckDTO>>(createdHealthPointList, HttpStatus.CREATED);
     }
 }

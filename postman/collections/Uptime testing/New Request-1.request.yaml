@@ -1,0 +1,20 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8080/api/healthPointList
+method: POST
+body:
+  type: json
+  content: |-
+    [
+      {
+        "serviceType": "BACKEND",
+        "healthy": true,
+        "timestamp": "2026-08-04T08:18:00Z"
+      },
+      {
+        "serviceType": "BACKEND",
+        "healthy": false,
+        "timestamp": "2026-08-04T08:19:00Z"
+      }
+    ]
+order: 4365395185304586
