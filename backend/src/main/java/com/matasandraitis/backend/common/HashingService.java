@@ -8,11 +8,15 @@ import java.util.HexFormat;
 
 public class HashingService {
 
-    public static String hash256(String input) {
+    public static byte[] generateSalt(int length) {
         SecureRandom random = new SecureRandom();
-        byte[] salt = new byte[16]; //array of 16 bytes
-        random.nextBytes(salt); // replaces all bytes with random values
+        byte[] salt = new byte[length]; //array of 16 bytes
+        random.nextBytes(salt);  // replaces all bytes with random values
+        return salt;
+    }
 
+    //galima naudoti storing passwordus, storini tik hash ir tikrini tik hash
+    public static String hash256(String input, byte[] salt) {
         try {
             // MessageDigest provides hashing algorithms
             MessageDigest sha256 = MessageDigest.getInstance("SHA-256"); // SHA-256bits = 32bytes
