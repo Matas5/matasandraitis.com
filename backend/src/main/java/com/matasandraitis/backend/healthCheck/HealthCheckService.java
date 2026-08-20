@@ -7,6 +7,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.matasandraitis.backend.common.HMAC.generateHMAC;
+import static com.matasandraitis.backend.common.HMAC.generateStringFromBody;
+
 @Service
 public class HealthCheckService {
 
@@ -27,6 +30,8 @@ public class HealthCheckService {
         healthPoint.setHealthy(healthPointDTO.isHealthy());
         healthPoint.setTimestamp(Instant.now());
 
+        healthPoint.setHMAC(generateHMAC(generateStringFromBody(healthPoint)));
+
         healthCheckRepository.create(healthPoint);
 
         return convertToDTO(healthPoint);
@@ -37,6 +42,8 @@ public class HealthCheckService {
         healthPoint.setServiceType(healthPointDTO.getServiceType());
         healthPoint.setHealthy(healthPointDTO.isHealthy());
         healthPoint.setTimestamp(timestamp);
+
+        healthPoint.setHMAC(generateHMAC(generateStringFromBody(healthPoint)));
 
         healthCheckRepository.create(healthPoint);
 
@@ -57,6 +64,7 @@ public class HealthCheckService {
         healthCheckDTO.setServiceType(healthCheckEntity.getServiceType());
         healthCheckDTO.setHealthy(healthCheckEntity.isHealthy());
         healthCheckDTO.setTimestamp(healthCheckEntity.getTimestamp());
+        healthCheckDTO.setHMAC(healthCheckEntity.getHMAC());
         return healthCheckDTO;
     }
 

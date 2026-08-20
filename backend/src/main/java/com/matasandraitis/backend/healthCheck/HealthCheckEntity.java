@@ -25,4 +25,6 @@ public class HealthCheckEntity {
     //private ZonedDateTime zdt;
 
     private boolean healthy;
+
+    private String HMAC;
 }
