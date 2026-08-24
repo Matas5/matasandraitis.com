@@ -1,12 +1,10 @@
 
 package com.matasandraitis.backend.healthCheck;
 
-import com.matasandraitis.backend.common.serviceType;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,15 +35,14 @@ public class HealthCheckController {
 
     @PostMapping("/healthPoint")
     public ResponseEntity<HealthCheckDTO> getBackendHealthCheck(@RequestBody HealthCheckDTO healthPointDto) {
-        HealthCheckDTO createdHealthPoint = new HealthCheckDTO();
-        createdHealthPoint = healthCheckService.createHealthCheck(healthPointDto);
+        HealthCheckDTO createdHealthPoint = healthCheckService.createHealthPoint(healthPointDto);
         return new ResponseEntity<HealthCheckDTO>(createdHealthPoint, HttpStatus.CREATED);
     }
 
     @PostMapping("/healthPointList")
     public ResponseEntity<List<HealthCheckDTO>> getBackendHealthCheckList(@RequestBody List<HealthCheckDTO> healthPointDtoList) {
         List<HealthCheckDTO> createdHealthPointList = new ArrayList<>();
-        createdHealthPointList = healthCheckService.addHealthCheckList(healthPointDtoList);
+        createdHealthPointList = healthCheckService.addHealthPointList(healthPointDtoList);
         return new ResponseEntity<List<HealthCheckDTO>>(createdHealthPointList, HttpStatus.CREATED);
     }
 }

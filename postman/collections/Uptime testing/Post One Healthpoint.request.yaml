@@ -1,12 +1,13 @@
 $kind: http-request
-name: New Request
 url: http://localhost:8080/api/healthPoint
 method: POST
 body:
   type: json
   content: |-
     {
+        
         "serviceType": "BACKEND",
-        "healthy": "true"
+        "healthy": "true", 
+        "HMAC": "ad1b22d8140f579926e699634e14eec0b17867675cef89da1df8810ba536c74c"
     }
 order: 4175416191250939

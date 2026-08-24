@@ -1,5 +1,5 @@
 $kind: http-request
-name: New Request
+name: Post a List of Healthpoints
 url: http://localhost:8080/api/healthPointList
 method: POST
 body:
@@ -7,11 +7,13 @@ body:
   content: |-
     [
       {
+        "HMAC": "2d7ceb72c6fe32dca298a1411ab3d36655ea4be767e480bf39abcab8b45e6978",
         "serviceType": "BACKEND",
         "healthy": true,
         "timestamp": "2026-08-04T08:18:00Z"
       },
       {
+        "HMAC": "2d7ceb72c6fe32dca298a1411ab3d36655ea4be767e480bf39abcab8b45e6978",
         "serviceType": "BACKEND",
         "healthy": false,
         "timestamp": "2026-08-04T08:19:00Z"

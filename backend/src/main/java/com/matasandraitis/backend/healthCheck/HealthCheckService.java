@@ -1,6 +1,7 @@
 package com.matasandraitis.backend.healthCheck;
 
-import com.matasandraitis.backend.common.SupportedTimeZones;
+import com.matasandraitis.backend.common.exception.InvalidHMACException;
+import com.matasandraitis.backend.common.exception.InvalidHealthPointDTOException;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -8,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static com.matasandraitis.backend.common.HMAC.generateHMAC;
-import static com.matasandraitis.backend.common.HMAC.generateStringFromBody;
+import static com.matasandraitis.backend.common.HMAC.generateStringFromBodyHealthCheckDTO;
 
 @Service
 public class HealthCheckService {
@@ -20,41 +21,58 @@ public class HealthCheckService {
     }
 
     public boolean databaseHealthCheck(){
-        System.out.println("Got to database health check 2");
         return healthCheckRepository.databaseHealthCheck();
     }
 
-    public HealthCheckDTO createHealthCheck(HealthCheckDTO healthPointDTO) {
-        HealthCheckEntity healthPoint = new HealthCheckEntity();
-        healthPoint.setServiceType(healthPointDTO.getServiceType());
-        healthPoint.setHealthy(healthPointDTO.isHealthy());
-        healthPoint.setTimestamp(Instant.now());
+    public HealthCheckDTO createHealthPoint(HealthCheckDTO healthPointDTO) {
+        if (fieldsAreNull(healthPointDTO)) {
+            throw new InvalidHealthPointDTOException();
+        }
+        else {
+            HealthCheckEntity healthPoint = new HealthCheckEntity();
+            healthPoint.setServiceType(healthPointDTO.getServiceType());
+            healthPoint.setHealthy(healthPointDTO.getHealthy());
+            healthPoint.setTimestamp(Instant.now());
 
-        healthPoint.setHMAC(generateHMAC(generateStringFromBody(healthPoint)));
+            healthPoint.setHMAC(generateHMAC(generateStringFromBodyHealthCheckDTO(healthPointDTO)));
 
-        healthCheckRepository.create(healthPoint);
+            if(HMACsDoNotMatch(healthPointDTO, healthPoint)) {
+                throw new InvalidHMACException();
+            }
 
-        return convertToDTO(healthPoint);
+            healthCheckRepository.create(healthPoint);
+
+            return convertToDTO(healthPoint);
+        }
     }
 
-    public HealthCheckDTO createHealthCheck(HealthCheckDTO healthPointDTO, Instant timestamp) {
-        HealthCheckEntity healthPoint = new HealthCheckEntity();
-        healthPoint.setServiceType(healthPointDTO.getServiceType());
-        healthPoint.setHealthy(healthPointDTO.isHealthy());
-        healthPoint.setTimestamp(timestamp);
+    public HealthCheckDTO createHealthPoint(HealthCheckDTO healthPointDTO, Instant timestamp) {
+        if (fieldsAreNull(healthPointDTO)) {
+            throw new InvalidHealthPointDTOException();
+        }
+        else {
+            HealthCheckEntity healthPoint = new HealthCheckEntity();
+            healthPoint.setServiceType(healthPointDTO.getServiceType());
+            healthPoint.setHealthy(healthPointDTO.getHealthy());
+            healthPoint.setTimestamp(timestamp);
 
-        healthPoint.setHMAC(generateHMAC(generateStringFromBody(healthPoint)));
+            healthPoint.setHMAC(generateHMAC(generateStringFromBodyHealthCheckDTO(healthPointDTO)));
 
-        healthCheckRepository.create(healthPoint);
+            if(HMACsDoNotMatch(healthPointDTO, healthPoint)) {
+                throw new InvalidHMACException();
+            }
 
-        return convertToDTO(healthPoint);
+            healthCheckRepository.create(healthPoint);
+
+            return convertToDTO(healthPoint);
+        }
     }
 
-    public List<HealthCheckDTO> addHealthCheckList(List<HealthCheckDTO> healthPointDTOlist) {
+    public List<HealthCheckDTO> addHealthPointList(List<HealthCheckDTO> healthPointDTOlist) {
         List<HealthCheckDTO> createdHealthPointList = new ArrayList<>();
 
         for(HealthCheckDTO healthPointDTO : healthPointDTOlist) {
-            createdHealthPointList.add(createHealthCheck(healthPointDTO, healthPointDTO.getTimestamp()));
+            createdHealthPointList.add(createHealthPoint(healthPointDTO, healthPointDTO.getTimestamp()));
         }
         return createdHealthPointList;
     }
@@ -62,13 +80,25 @@ public class HealthCheckService {
     private HealthCheckDTO convertToDTO(HealthCheckEntity healthCheckEntity) {
         HealthCheckDTO healthCheckDTO = new HealthCheckDTO();
         healthCheckDTO.setServiceType(healthCheckEntity.getServiceType());
-        healthCheckDTO.setHealthy(healthCheckEntity.isHealthy());
+        healthCheckDTO.setHealthy(healthCheckEntity.getHealthy());
         healthCheckDTO.setTimestamp(healthCheckEntity.getTimestamp());
         healthCheckDTO.setHMAC(healthCheckEntity.getHMAC());
         return healthCheckDTO;
     }
 
-    private HealthCheckEntity convertToEntity(HealthCheckDTO healthCheckDTO) {
-        return new HealthCheckEntity();
+    private boolean fieldsAreNull(HealthCheckDTO healthPointDTO) {
+        if(healthPointDTO.getHealthy() == null
+        || healthPointDTO.getServiceType() == null
+        || healthPointDTO.getHMAC() == null) return true;
+        else return false;
     }
+
+    private boolean HMACsDoNotMatch(HealthCheckDTO healthPointDTO, HealthCheckEntity healthPointEntity) {
+        //naudojam equals, o ne ==, nes jei inicijuojam entity ir nors ir sutampa gali rodyti kaip false
+        if (healthPointDTO.getHMAC().equals(healthPointEntity.getHMAC())) {
+            return false;
+        }
+        else return true;
+    }
+
 }

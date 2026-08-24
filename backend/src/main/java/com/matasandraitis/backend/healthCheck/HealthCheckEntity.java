@@ -24,7 +24,7 @@ public class HealthCheckEntity {
     private Instant timestamp; // Instant.now()
     //private ZonedDateTime zdt;
 
-    private boolean healthy;
+    private Boolean healthy;
 
     private String HMAC;
 }

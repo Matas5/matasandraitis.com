@@ -12,7 +12,7 @@ import java.time.LocalDateTime;
 @Setter
 public class HealthCheckDTO {
     private serviceType serviceType;
-    private boolean healthy;
+    private Boolean healthy;
     private Instant timestamp;
     private String HMAC;
 }
