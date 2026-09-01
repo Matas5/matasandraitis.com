@@ -1,13 +1,8 @@
 $kind: http-request
+name: Post One Healthpoint
 url: http://localhost:8080/api/healthPoint
 method: POST
 body:
   type: json
-  content: |-
-    {
-        
-        "serviceType": "BACKEND",
-        "healthy": "true", 
-        "HMAC": "ad1b22d8140f579926e699634e14eec0b17867675cef89da1df8810ba536c74c"
-    }
+  content: '{"serviceType":"BACKEND","healthy":true,"timestamp":1788158219.551251000,"HMAC":"841019589b82d013d1ac5537763d5009ca5882a2bc2e61101749267cd567d6be"}'
 order: 4175416191250939

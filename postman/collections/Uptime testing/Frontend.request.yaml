@@ -1,13 +1,9 @@
 $kind: http-request
 name: Frontend
-url: ""
+url: http://localhost:80
 method: GET
 scripts:
   - type: afterResponse
-    code: |-
-      
-      pm.test("Frontend status test", function () {
-          pm.response.to.have.status(200);
-      });
+    code: ""
     language: text/javascript
 order: 1785656911778

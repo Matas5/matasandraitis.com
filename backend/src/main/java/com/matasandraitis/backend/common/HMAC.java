@@ -31,7 +31,8 @@ public class HMAC {
     public static String generateStringFromBodyHealthCheckDTO(HealthCheckDTO healthCheckDTO) {
         String data;
         data = String.valueOf(healthCheckDTO.getServiceType()) +
-                String.valueOf(healthCheckDTO.getHealthy());
+                String.valueOf(healthCheckDTO.getHealthy()) +
+                String.valueOf(healthCheckDTO.getTimestamp());
         return data;
     }
 

@@ -25,6 +25,8 @@ public class HealthCheckService {
     }
 
     public HealthCheckDTO createHealthPoint(HealthCheckDTO healthPointDTO) {
+        System.out.println(healthPointDTO.returnStringValue());
+
         if (fieldsAreNull(healthPointDTO)) {
             throw new InvalidHealthPointDTOException();
         }
@@ -32,12 +34,12 @@ public class HealthCheckService {
             HealthCheckEntity healthPoint = new HealthCheckEntity();
             healthPoint.setServiceType(healthPointDTO.getServiceType());
             healthPoint.setHealthy(healthPointDTO.getHealthy());
-            healthPoint.setTimestamp(Instant.now());
+            healthPoint.setTimestamp(healthPointDTO.getTimestamp());
 
             healthPoint.setHMAC(generateHMAC(generateStringFromBodyHealthCheckDTO(healthPointDTO)));
 
             if(HMACsDoNotMatch(healthPointDTO, healthPoint)) {
-                throw new InvalidHMACException();
+                throw new InvalidHMACException(healthPoint.getHMAC());
             }
 
             healthCheckRepository.create(healthPoint);
@@ -59,7 +61,7 @@ public class HealthCheckService {
             healthPoint.setHMAC(generateHMAC(generateStringFromBodyHealthCheckDTO(healthPointDTO)));
 
             if(HMACsDoNotMatch(healthPointDTO, healthPoint)) {
-                throw new InvalidHMACException();
+                throw new InvalidHMACException(healthPoint.getHMAC());
             }
 
             healthCheckRepository.create(healthPoint);

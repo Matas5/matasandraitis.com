@@ -11,7 +11,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(InvalidHMACException.class)
     public ResponseEntity<String> handleInvalidHMACException(InvalidHMACException e) {
-        return new ResponseEntity<String>("HMAC fingerprints didn't match", HttpStatus.UNAUTHORIZED);
+        return new ResponseEntity<String>("HMAC fingerprints didn't match, the correct:"+ e, HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(InvalidHealthPointDTOException.class)

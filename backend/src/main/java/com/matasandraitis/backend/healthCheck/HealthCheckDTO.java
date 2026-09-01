@@ -15,4 +15,8 @@ public class HealthCheckDTO {
     private Boolean healthy;
     private Instant timestamp;
     private String HMAC;
+
+    public String returnStringValue(){
+        return this.serviceType + " " + this.healthy + " " + this.timestamp.toString() + " "+ this.HMAC;
+    }
 }
