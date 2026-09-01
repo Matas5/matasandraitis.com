@@ -29,6 +29,7 @@ public class HmacService {
     }
 
     public static String getSecretKey() {
+        /*
         //try with resources (java will close the input stream when the block finishes)
         try (InputStream inputStream = HmacService.class //the path stuff I'm not sure how that works
                 .getClassLoader()
@@ -51,6 +52,14 @@ public class HmacService {
 
         } catch (IOException e) {
             throw new IllegalStateException("Could not read application-local.properties", e);
+        }
+
+        */
+        String key = System.getenv("HMAC_SECRET");
+        if (key == null) {
+            return "";
+        } else  {
+            return key;
         }
     }
 

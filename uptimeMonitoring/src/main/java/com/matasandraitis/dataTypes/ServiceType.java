@@ -1,6 +1,6 @@
 package com.matasandraitis.dataTypes;
 
-public enum serviceType {
+public enum ServiceType {
     FRONTEND,
     BACKEND,
     DATABASE

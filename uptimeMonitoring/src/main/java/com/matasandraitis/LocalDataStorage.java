@@ -14,12 +14,17 @@ import java.util.List;
 public class LocalDataStorage {
     private static LocalDataStorage instance;
 
-    private final String basePath;
+    //private final String basePath;
     private final File outputFile;
 
     private LocalDataStorage() {
-        basePath = new File("").getAbsolutePath();
-        outputFile = new File(basePath + "/src/main/resources/Data/healthcheckdata.json");
+        outputFile = new File("data/healthCheckData.json");
+
+        File parent = outputFile.getParentFile();
+
+        if (!parent.exists() && !parent.mkdirs()) {
+            System.exit(-1);
+        }
     }
 
     public static LocalDataStorage getInstance() {

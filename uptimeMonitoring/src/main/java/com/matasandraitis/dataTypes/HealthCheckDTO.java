@@ -13,8 +13,8 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class HealthCheckDTO {
-    @JsonSerialize(as=serviceType.class)
-    private serviceType serviceType;
+    @JsonSerialize(as= ServiceType.class)
+    private ServiceType serviceType;
 
     private boolean healthy;
     private Instant timestamp;

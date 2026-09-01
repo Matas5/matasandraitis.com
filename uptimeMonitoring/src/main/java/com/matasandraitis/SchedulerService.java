@@ -8,7 +8,7 @@ import static com.matasandraitis.HealthChecker.doHealthCheck;
 import static com.matasandraitis.HealthChecker.postHealthCheck;
 import static com.matasandraitis.LocalDataStorage.*;
 
-public class schedulerService {
+public class SchedulerService {
     private static boolean wasDownFlag = false;
 
     private static List<HealthCheckDTO> healthCheckList = new ArrayList<>();
