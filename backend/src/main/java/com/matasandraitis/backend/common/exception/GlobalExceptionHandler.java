@@ -1,6 +1,5 @@
 package com.matasandraitis.backend.common.exception;
 
-import com.matasandraitis.backend.healthCheck.HealthCheckDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -17,5 +16,10 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(InvalidHealthPointDTOException.class)
     public ResponseEntity<String> handleInvalidHealthPointDTOException(InvalidHealthPointDTOException e) {
         return new ResponseEntity<String>("Invalid health point", HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler(DatabaseDeletionException.class)
+    public ResponseEntity<String> handleDatabaseErrorException(DatabaseDeletionException e) {
+        return new ResponseEntity<String>("There was an error deleting the database", HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

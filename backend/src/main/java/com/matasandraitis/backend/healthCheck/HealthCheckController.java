@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.matasandraitis.backend.common.LocalPropertiesService.getKey;
+
 @RestController
 @RequestMapping("/api")
 @CrossOrigin
@@ -34,15 +36,31 @@ public class HealthCheckController {
     }
 
     @PostMapping("/healthPoint")
-    public ResponseEntity<HealthCheckDTO> getBackendHealthCheck(@RequestBody HealthCheckDTO healthPointDto) {
+    public ResponseEntity<HealthCheckDTO> postBackendHealthCheck(@RequestBody HealthCheckDTO healthPointDto) {
         HealthCheckDTO createdHealthPoint = healthCheckService.createHealthPoint(healthPointDto);
         return new ResponseEntity<HealthCheckDTO>(createdHealthPoint, HttpStatus.CREATED);
     }
 
     @PostMapping("/healthPointList")
-    public ResponseEntity<List<HealthCheckDTO>> getBackendHealthCheckList(@RequestBody List<HealthCheckDTO> healthPointDtoList) {
+    public ResponseEntity<List<HealthCheckDTO>> postBackendHealthCheckList(@RequestBody List<HealthCheckDTO> healthPointDtoList) {
         List<HealthCheckDTO> createdHealthPointList = new ArrayList<>();
         createdHealthPointList = healthCheckService.addHealthPointList(healthPointDtoList);
         return new ResponseEntity<List<HealthCheckDTO>>(createdHealthPointList, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/healthPointList")
+    public ResponseEntity<List<HealthCheckDTO>> getBackendHealthCheckList(@RequestBody long daysOfData) {
+        List<HealthCheckDTO> requestedHealthPointList = new ArrayList<>();
+        requestedHealthPointList = healthCheckService.getHealthPointList(daysOfData);
+        return new ResponseEntity<List<HealthCheckDTO>>(requestedHealthPointList, HttpStatus.OK);
+    }
+
+    @DeleteMapping("/admin/healthData")
+    public ResponseEntity<Void> deleteAllHealthChecks(@RequestHeader("adminKey" ) String adminKey) {
+        if(adminKey.equals(getKey("adminKey"))) {
+            healthCheckService.deleteAllHealthChecks();
+            return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+        }
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
     }
 }

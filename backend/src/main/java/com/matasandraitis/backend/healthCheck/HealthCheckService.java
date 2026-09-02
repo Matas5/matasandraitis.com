@@ -1,9 +1,12 @@
 package com.matasandraitis.backend.healthCheck;
 
+import com.matasandraitis.backend.common.exception.DatabaseDeletionException;
 import com.matasandraitis.backend.common.exception.InvalidHMACException;
 import com.matasandraitis.backend.common.exception.InvalidHealthPointDTOException;
 import org.springframework.stereotype.Service;
 
+import javax.management.RuntimeOperationsException;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -77,6 +80,28 @@ public class HealthCheckService {
             createdHealthPointList.add(createHealthPoint(healthPointDTO, healthPointDTO.getTimestamp()));
         }
         return createdHealthPointList;
+    }
+
+    public List<HealthCheckDTO> getHealthPointList(long daysOfData) {
+        List<HealthCheckDTO> resultHealthPointList = new ArrayList<>();
+        List<HealthCheckEntity> healthPointEntityList = new ArrayList<>();
+
+        Instant oldestNeededRecord = Instant.now().minus(Duration.ofDays(daysOfData));
+
+        healthPointEntityList = healthCheckRepository.findAllRecentData(oldestNeededRecord);
+
+        for(HealthCheckEntity healthpointEntity : healthPointEntityList ) {
+            resultHealthPointList.add(convertToDTO(healthpointEntity));
+        }
+
+        return resultHealthPointList;
+    }
+
+    public void deleteAllHealthChecks() {
+        boolean result = healthCheckRepository.deleteAllHealthChecks();
+        if(!result) {
+            throw new DatabaseDeletionException();
+        }
     }
 
     private HealthCheckDTO convertToDTO(HealthCheckEntity healthCheckEntity) {

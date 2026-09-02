@@ -5,6 +5,7 @@ import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 
 @Repository
@@ -27,9 +28,22 @@ public class HealthCheckRepository {
         em.persist(healthCheckEntity);
     }
 
-    public List<HealthCheckEntity> findAll() {
+    public List<HealthCheckEntity> findAllRecentData(Instant oldestNeededRecord) {
         return em
-                .createQuery("select h from HealthCheckEntity h", HealthCheckEntity.class)
+                .createQuery("select h from HealthCheckEntity h where h.timestamp > :oldestNeededRecord order by h.timestamp asc",
+                        HealthCheckEntity.class)
+                .setParameter("oldestNeededRecord", oldestNeededRecord)
                 .getResultList();
+    }
+
+    @Transactional
+    public boolean deleteAllHealthChecks() {
+        try {
+            em.createQuery("delete from HealthCheckEntity").executeUpdate();
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+        return true;
     }
 }

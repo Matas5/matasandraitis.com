@@ -3,6 +3,7 @@ package com.matasandraitis.backend.common;
 import org.junit.jupiter.api.Test;
 
 import static com.matasandraitis.backend.common.HMAC.*;
+import static com.matasandraitis.backend.common.LocalPropertiesService.getKey;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class HMACTest {
@@ -35,7 +36,7 @@ public class HMACTest {
 
     @Test
     void shouldReturnSecretKey() {
-        String key = getSecretKey();
+        String key = getKey("secretKey");
         assertNotNull(key);
     }
 }
